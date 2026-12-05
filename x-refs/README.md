@@ -1,6 +1,6 @@
 # X references
 
-328 posts by 242 Roblox creators, found through tags such as
+353 posts by 253 Roblox creators, found through tags such as
 `#RobloxDev`, `#RobloxDevs` and `#robloxgfx`.
 
 | Category | Covers | Posts |
@@ -8,7 +8,7 @@
 | [VFX](./vfx.md) | Particles, impacts, auras, slashes and effect tools | 52 |
 | [Animation](./animation.md) | Character motion, rigs and animation workflow | 28 |
 | [Maps and lighting](./maps.md) | Environments, builds, showcases and lighting studies | 40 |
-| [Interface](./ui.md) | Menus, HUDs, transitions and UI tooling | 34 |
+| [Interface](./ui.md) | Menus, HUDs, transitions and UI tooling | 59 |
 | [Models](./models.md) | Characters, props, vehicles and modelling workflow | 19 |
 | [Systems](./systems.md) | Physics, vehicles, tools and engine experiments | 44 |
 | [Combat and movement](./combat.md) | Movesets, parkour, controllers and cameras in play | 31 |
@@ -23,7 +23,7 @@ Each category page shows a preview picture for every post, loaded from X. To kee
 the videos and images on your machine:
 
 ```bash
-uv run --project tools roblox-refs fetch                  # about 1.7 GB at 720p
+uv run --project tools roblox-refs fetch                  # all categories
 uv run --project tools roblox-refs fetch --category ui    # one category
 uv run --project tools roblox-refs fetch --quality 360    # smaller
 ```

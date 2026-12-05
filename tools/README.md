@@ -9,7 +9,7 @@ You need [uv](https://docs.astral.sh/uv/) and a clone of this repository.
 The full library is over 1 GB. To download only what you need:
 
 ```bash
-git clone -c core.longpaths=true --filter=blob:none --sparse https://github.com/isaiahagi/roblox-ai.git
+git clone -c core.longpaths=true --filter=blob:none --sparse https://github.com/andrear9/roblox-ai.git
 cd roblox-ai
 git sparse-checkout set tools skill game-refs x-refs ui-styles
 ```
@@ -68,6 +68,9 @@ The server only reads files inside the collection folders. It indexes them when 
 
 [`skill/SKILL.md`](../skill/SKILL.md) tells Claude when to reach for the library. Copy it to `~/.claude/skills/roblox-visual-refs/SKILL.md` and replace `<path-to-roblox-ai>` with your clone's path. It works with or without the MCP server.
 
+For UI work, start with the [UI index](../ui-styles/README.md). Use
+`roblox-refs posts --category ui` for creator demos from X.
+
 ## Command line
 
 Run these from inside your clone. `--json` is available on the commands that print a list.
@@ -118,7 +121,7 @@ The repository holds links to the posts, not their media. Download the media to
 your own machine with:
 
 ```bash
-uv run --project tools roblox-refs fetch                      # everything, about 1.7 GB at 720p
+uv run --project tools roblox-refs fetch                      # all categories
 uv run --project tools roblox-refs fetch --category vfx       # one category
 uv run --project tools roblox-refs fetch --quality 360        # smaller files
 ```

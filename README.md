@@ -14,6 +14,7 @@
   <p>
     <a href="#get-started">Get started</a> ·
     <a href="#real-games">Games</a> ·
+    <a href="./ui-styles/">UI references</a> ·
     <a href="#creator-posts-on-x">Creator posts</a> ·
     <a href="#use-with-ai">Use with AI</a> ·
     <a href="./tools/README.md">Tools &amp; setup</a>
@@ -34,7 +35,7 @@
 
 <ul>
   <li><strong>257 real games</strong> across 15 genres, each with its official icon and thumbnails, a play link, player numbers and a note on what its art does well.</li>
-  <li><strong>328 posts by 242 creators on X</strong> covering VFX, animation, maps, UI, systems, cinematics and more, each with a preview picture and a one-command download of its video or images.</li>
+  <li><strong>Creator posts on X</strong> covering VFX, animation, maps, UI, systems, cinematics and more. The local tools can download their videos or images.</li>
   <li><strong>Roblox interface captures, creator docs images and CC0 sound effects.</strong></li>
   <li><strong>A search tool and MCP server</strong>, plus ready-made instructions for popular coding agents.</li>
 </ul>
@@ -42,7 +43,7 @@
 <h2 id="get-started">Get started</h2>
 
 <ol>
-  <li><strong>Pick a genre or a discipline.</strong> Browse <a href="./game-refs/">games</a> or <a href="./x-refs/">creator posts</a>.</li>
+  <li><strong>Pick a genre or a discipline.</strong> Browse <a href="./game-refs/">games</a>, <a href="./ui-styles/">UI references</a>, or <a href="./x-refs/">creator posts</a>.</li>
   <li><strong>Choose a few examples.</strong> Give your AI assistant 2–5 of them, or let it search with the <a href="./tools/README.md">local tools</a>.</li>
   <li><strong>Describe your goal.</strong> Say what you like about the references and what should differ in your game.</li>
   <li><strong>Build and test.</strong> Check the result in Roblox Studio across your target devices.</li>
@@ -75,9 +76,9 @@ and explain how to test the result.</code></pre>
 
 <h2 id="creator-posts-on-x">Creator posts on X</h2>
 
-<p>Work by Roblox developers, grouped by what you can learn from it. Each category page shows a preview of every post. The videos and images are not committed here: they belong to their creators. Download them to your own machine to watch them or hand them to your assistant:</p>
+<p>Work by Roblox developers, grouped by what you can learn from it. Category pages link to the original posts and show previews where available. To inspect the media locally, download it with the reference tools.</p>
 
-<pre lang="bash"><code>uv run --project tools roblox-refs fetch                 # all of it, about 1.7 GB at 720p
+<pre lang="bash"><code>uv run --project tools roblox-refs fetch                 # all categories
 uv run --project tools roblox-refs fetch --category vfx  # one category</code></pre>
 
 <p>Files land in <code>x-refs/media/</code>, which Git ignores.</p>
@@ -130,7 +131,7 @@ uv run --project tools roblox-refs search pet shop</code></pre>
 <br />
 <p>The repository is large, mostly because of its history. A sparse checkout downloads selected folders (requires Git):</p>
 
-<pre lang="bash"><code>git clone -c core.longpaths=true --filter=blob:none --sparse https://github.com/isaiahagi/roblox-ai.git
+<pre lang="bash"><code>git clone -c core.longpaths=true --filter=blob:none --sparse https://github.com/andrear9/roblox-ai.git
 cd roblox-ai
 git sparse-checkout set tools skill game-refs x-refs ui-styles</code></pre>
 

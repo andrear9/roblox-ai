@@ -42,6 +42,12 @@ video or image: `roblox-refs fetch` downloads them locally.
 
 Then run `uv run --project tools roblox-refs records`.
 
+For UI media that stays on the creator's site, add a source link and a short
+design observation to the [published-game index](../ui-styles/published-game-screens.md)
+or the [concept and case study index](../ui-styles/concepts-and-case-studies.md).
+Link to the exact clip, screenshot or project wherever possible. For an X post,
+keep its record and matching table row in `x-refs/`.
+
 ## 2. Choose the folder
 
 One folder per subject or technique, not per source. `shrine-parking-lot/` is a

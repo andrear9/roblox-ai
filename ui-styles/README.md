@@ -2,6 +2,18 @@
 
 Roblox interfaces: shops, inventories, reward screens and HUDs.
 
+## Screen references
+
+| Source | What you can study |
+| :--- | :--- |
+| [Published games](./published-game-screens.md) | In-game captures and designer breakdowns of shipped Roblox experiences |
+| [Concepts and case studies](./concepts-and-case-studies.md) | Creator portfolios showing complete UI systems, commissioned screens and prototypes |
+| [Interface posts on X](../x-refs/ui.md) | Creator demos of menus, HUDs, motion and work in progress |
+
+For a complete UI, start with a case study that includes several screens, then
+compare its HUD, shop or inventory with an equivalent screen from a published
+game. Open the linked images or clips before describing what to carry over.
+
 ## Folders
 
 | Folder | What it shows |
@@ -12,9 +24,6 @@ Roblox interfaces: shops, inventories, reward screens and HUDs.
 | `123-community-huds/` | In-game HUD layouts |
 | `124-community-fantasy-scifi/` | Themed full-screen sets |
 | `130-real-game-guis/` | Captures from shipped games |
-
-Creator posts about interfaces and UI tooling are linked in
-[x-refs/ui.md](../x-refs/ui.md).
 
 ## How to read a capture
 

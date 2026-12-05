@@ -5,12 +5,15 @@ description: Local library of real Roblox game art, interface captures, creator 
 
 # Roblox visual reference library
 
-Library root: `<path-to-roblox-ai>` (github.com/isaiahagi/roblox-ai), or
+Library root: `<path-to-roblox-ai>` (github.com/andrear9/roblox-ai), or
 `$ROBLOX_REFS_ROOT` if set.
 
 ## How to use
 
 1. Find candidates:
+   - For game UI, open `<root>/ui-styles/README.md` to find linked screenshots
+     from published games and multi-screen design case studies. For X demos,
+     use `search_posts` with `category="ui"`, then inspect the source media.
    - If the `roblox-refs` MCP tools are available, call `search_references`
      (e.g. "pet shop").
    - Otherwise, pick the folder that fits the task (table below) and list it.
