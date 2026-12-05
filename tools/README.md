@@ -54,6 +54,7 @@ Then ask for something like *"Look at some pet shop references, then build me an
 | `list_collections` | Lists the collections, what each is for, and its folders |
 | `search_games` | Real games with their link, art paths and a note on the art |
 | `search_posts` | Posts by Roblox creators on X, by topic, category or handle, with downloaded files |
+| `search_ui` | Linked UI references by screen type, source, status or update batch |
 | `view_post` | Shows a downloaded post's images and video poster frames |
 | `library_stats` | What this checkout downloaded, and which collections it did not |
 | `search_references` | Finds files by words in their names. `offset` pages |
@@ -69,7 +70,8 @@ The server only reads files inside the collection folders. It indexes them when 
 [`skill/SKILL.md`](../skill/SKILL.md) tells Claude when to reach for the library. Copy it to `~/.claude/skills/roblox-visual-refs/SKILL.md` and replace `<path-to-roblox-ai>` with your clone's path. It works with or without the MCP server.
 
 For UI work, start with the [UI index](../ui-styles/README.md). Use
-`roblox-refs posts --category ui` for creator demos from X.
+`roblox-refs ui` for linked references and the [update history](../ui-styles/catalog/)
+to see which references were added together.
 
 ## Command line
 
@@ -87,6 +89,8 @@ uv run --project tools roblox-refs pack dark settings
 uv run --project tools roblox-refs random --collection game-refs --count 4 --seed 7
 uv run --project tools roblox-refs games horror --limit 5
 uv run --project tools roblox-refs posts cutscene --category cinematics
+uv run --project tools roblox-refs ui inventory --status published
+uv run --project tools roblox-refs ui --batch 2026-12-05-02 --source x
 uv run --project tools roblox-refs records
 uv run --project tools roblox-refs stats
 uv run --project tools roblox-refs doctor
@@ -112,7 +116,8 @@ uv run --project tools roblox-refs doctor
 | `doctor` | `verify` and `audit` together |
 | `games` | Search real games by name, creator, genre or art note |
 | `posts` | Search linked creator posts |
-| `records` | Check every game and post record |
+| `ui` | Search linked UI screens, concepts, showcases and catalog updates |
+| `records` | Check game, post and UI catalog records |
 | `fetch` | Download the videos and images behind the posts (uses the network) |
 
 ## Get the videos and images

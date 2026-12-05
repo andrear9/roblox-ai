@@ -1,6 +1,6 @@
 # X references
 
-353 posts by 253 Roblox creators, found through tags such as
+459 posts by 279 Roblox creators, found through tags such as
 `#RobloxDev`, `#RobloxDevs` and `#robloxgfx`.
 
 | Category | Covers | Posts |
@@ -8,7 +8,7 @@
 | [VFX](./vfx.md) | Particles, impacts, auras, slashes and effect tools | 52 |
 | [Animation](./animation.md) | Character motion, rigs and animation workflow | 28 |
 | [Maps and lighting](./maps.md) | Environments, builds, showcases and lighting studies | 40 |
-| [Interface](./ui.md) | Menus, HUDs, transitions and UI tooling | 59 |
+| [Interface](./ui.md) | Menus, HUDs, transitions and UI tooling | 165 |
 | [Models](./models.md) | Characters, props, vehicles and modelling workflow | 19 |
 | [Systems](./systems.md) | Physics, vehicles, tools and engine experiments | 44 |
 | [Combat and movement](./combat.md) | Movesets, parkour, controllers and cameras in play | 31 |

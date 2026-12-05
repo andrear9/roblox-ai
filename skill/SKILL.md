@@ -10,9 +10,9 @@ Library root: `<path-to-roblox-ai>` (github.com/andrear9/roblox-ai)
 ## How to use
 
 1. Find candidates:
-   - For game UI, open `<path-to-roblox-ai>/ui-styles/README.md` for linked
-     screenshots from published games and multi-screen design case studies.
-     For X demos, use `search_posts` with `category="ui"`, then inspect the source media.
+   - For game UI, call `search_ui` or run `roblox-refs ui inventory` from the
+     clone. Browse `<path-to-roblox-ai>/ui-styles/catalog/README.md` to see what
+     each update added. Open the source media before making design decisions.
    - If the `roblox-refs` MCP tools are available, call `search_references` (e.g. "pet shop").
    - Otherwise, pick the folder that fits the task (table below) and list it. From a shell, `uv run --project <path-to-roblox-ai>/tools roblox-refs --root <path-to-roblox-ai> search pet shop` searches the whole library.
 2. Filenames and folders name the subject. Each game folder has a `game.json`

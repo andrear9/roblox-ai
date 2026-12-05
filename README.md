@@ -15,6 +15,7 @@
     <a href="#get-started">Get started</a> ·
     <a href="#real-games">Games</a> ·
     <a href="./ui-styles/">UI references</a> ·
+    <a href="./ui-styles/catalog/">UI updates</a> ·
     <a href="#creator-posts-on-x">Creator posts</a> ·
     <a href="#use-with-ai">Use with AI</a> ·
     <a href="./tools/README.md">Tools &amp; setup</a>
@@ -106,11 +107,11 @@ uv run --project tools roblox-refs fetch --category vfx  # one category</code></
 
 <h2 id="use-with-ai">Use with AI</h2>
 
-<p>The <a href="./tools/README.md"><strong>roblox-refs toolkit</strong></a> gives your agent a command line and an <strong>MCP server</strong> that can search games, posts and images, and look at what it finds.</p>
+<p>The <a href="./tools/README.md"><strong>roblox-refs toolkit</strong></a> gives your agent a command line and an <strong>MCP server</strong> for linked UI references, games, creator posts and local images.</p>
 
 <pre lang="bash"><code>uv run --project tools roblox-refs games horror
 uv run --project tools roblox-refs posts rain
-uv run --project tools roblox-refs search pet shop</code></pre>
+uv run --project tools roblox-refs ui pet shop</code></pre>
 
 <p><strong>Ready-made integrations:</strong></p>
 

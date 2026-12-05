@@ -4,11 +4,20 @@ Roblox interfaces: shops, inventories, reward screens and HUDs.
 
 ## Screen references
 
+The [UI update history](./catalog/) lists the references added in each batch.
+Use the links there to browse the additions by source or search them locally.
+
 | Source | What you can study |
 | :--- | :--- |
 | [Published games](./published-game-screens.md) | In-game captures and designer breakdowns of shipped Roblox experiences |
 | [Concepts and case studies](./concepts-and-case-studies.md) | Creator portfolios showing complete UI systems, commissioned screens and prototypes |
 | [Interface posts on X](../x-refs/ui.md) | Creator demos of menus, HUDs, motion and work in progress |
+
+```bash
+uv run --project tools roblox-refs ui inventory
+uv run --project tools roblox-refs ui hud --status published
+uv run --project tools roblox-refs ui --batch 2026-12-05-02 --limit 50
+```
 
 For a complete UI, start with a case study that includes several screens, then
 compare its HUD, shop or inventory with an equivalent screen from a published

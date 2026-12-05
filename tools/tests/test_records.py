@@ -8,8 +8,10 @@ from roblox_refs.records import (
     check_records,
     load_games,
     load_posts,
+    load_ui,
     search_games,
     search_posts,
+    search_ui,
 )
 
 
@@ -111,3 +113,26 @@ def test_a_preview_from_another_host_is_reported(library):
     with (library / "x-refs/vfx.jsonl").open("a", encoding="utf-8") as handle:
         handle.write(json.dumps(wrong) + "\n")
     assert "preview is not" in "\n".join(check_records(library))
+
+
+def test_ui_lookup_combines_batches_and_x(library, capsys):
+    folder = library / "ui-styles/catalog"
+    folder.mkdir(parents=True)
+    capture = {
+        "title": "Pet shop", "url": "https://example.com/pets", "creator": "Studio",
+        "source": "portfolio", "status": "published", "screens": ["shop", "inventory"],
+        "note": "The reward grid includes locked items.",
+    }
+    (folder / "2026-12-05-01.jsonl").write_text(json.dumps(capture) + "\n", encoding="utf-8")
+    update = {**post(4, category="ui", note="Pet inventory animation"), "batch": "2026-12-05-02"}
+    (library / "x-refs/ui.jsonl").write_text(json.dumps(update) + "\n", encoding="utf-8")
+
+    entries = load_ui(library)
+    assert [entry["source"] for entry in search_ui(entries, "pet inventory")] == ["x", "portfolio"]
+    assert search_ui(entries, status="published", offset=1) == []
+    assert main(["--root", str(library), "ui", "--batch", "2026-12-05-02", "--json"]) == 0
+    assert [entry["url"] for entry in json.loads(capsys.readouterr().out)] == [update["url"]]
+    assert check_records(library) == []
+
+    (folder / "2026-12-05-03.jsonl").write_text(json.dumps(capture) + "\n", encoding="utf-8")
+    assert "duplicate UI source" in "\n".join(check_records(library))

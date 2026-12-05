@@ -43,10 +43,15 @@ video or image: `roblox-refs fetch` downloads them locally.
 Then run `uv run --project tools roblox-refs records`.
 
 For UI media that stays on the creator's site, add a source link and a short
-design observation to the [published-game index](../ui-styles/published-game-screens.md)
-or the [concept and case study index](../ui-styles/concepts-and-case-studies.md).
-Link to the exact clip, screenshot or project wherever possible. For an X post,
-keep its record and matching table row in `x-refs/`.
+design observation in a [UI catalog batch](../ui-styles/catalog/). Each JSONL
+record has `title`, `url`, `creator`, `source`, `status`, `screens` (an array),
+and `note`. Use `published`, `concept`, or `showcase` for `status`. Link to the
+exact clip, screenshot or project. Add `evidence` when a separate source page
+backs a direct media link or timestamp.
+
+Keep X posts in `x-refs/ui.jsonl` and `x-refs/ui.md`. Set `batch` to the batch
+filename without its extension to include those posts in `roblox-refs ui --batch`.
+Update the batch's browsable list so readers can see which entries were added.
 
 ## 2. Choose the folder
 

@@ -1,8 +1,9 @@
-"""Search the two kinds of sourced reference: real games and real posts.
+"""Search sourced references for games, creator posts and interface screens.
 
 Games live in ``game-refs/<genre>/<slug>/game.json`` next to their official
 images. Posts live in ``x-refs/<category>.jsonl``, one post per line, as links
-only. Both are read from disk each time, so a sparse checkout lists what it has.
+only. UI screen catalogs live in ``ui-styles/catalog/<batch>.jsonl``. All are
+read from disk, so a sparse checkout lists what it has.
 """
 
 from __future__ import annotations
@@ -11,12 +12,16 @@ import json
 import re
 from collections.abc import Iterable
 from pathlib import Path
+from urllib.parse import urlsplit
 
 GAMES_DIR = "game-refs"
 POSTS_DIR = "x-refs"
+UI_CATALOG_DIR = "ui-styles/catalog"
+UI_STATUSES = ("published", "concept", "showcase")
 
 GAME_FIELDS = ("name", "creator", "genre", "subgenre", "universe_id", "place_id", "url", "visits", "note")
 POST_FIELDS = ("id", "url", "handle", "date", "media", "category", "note")
+UI_FIELDS = ("title", "url", "creator", "source", "status", "note")
 
 
 def _words(text: str) -> list[str]:
@@ -99,6 +104,104 @@ def search_posts(
     return found[: max(limit, 0)]
 
 
+def _web_link(value: object) -> bool:
+    if not isinstance(value, str) or any(character.isspace() for character in value):
+        return False
+    try:
+        parts = urlsplit(value)
+        return parts.scheme == "https" and bool(parts.hostname) and parts.username is None
+    except ValueError:
+        return False
+
+
+def _read_ui(root: Path) -> tuple[list[dict], list[str]]:
+    entries = []
+    problems = []
+    seen = set()
+    for path in sorted((root / UI_CATALOG_DIR).glob("*.jsonl"), reverse=True):
+        name = path.relative_to(root).as_posix()
+        try:
+            lines = path.read_text(encoding="utf-8").splitlines()
+        except (OSError, UnicodeError) as error:
+            problems.append(f"{name}: unreadable ({error})")
+            continue
+        for number, line in enumerate(lines, 1):
+            location = f"{name}:{number}"
+            try:
+                entry = json.loads(line)
+            except ValueError:
+                problems.append(f"{location}: not JSON")
+                continue
+            if not isinstance(entry, dict) or any(
+                not isinstance(entry.get(key), str) or not entry[key].strip() for key in UI_FIELDS
+            ):
+                problems.append(f"{location}: expected non-empty {', '.join(UI_FIELDS)}")
+                continue
+            screens = entry.get("screens")
+            if not isinstance(screens, list) or not screens or any(
+                not isinstance(screen, str) or not screen.strip() for screen in screens
+            ):
+                problems.append(f"{location}: expected a non-empty list of screen labels")
+                continue
+            if entry["status"] not in UI_STATUSES or entry["source"] == "x":
+                problems.append(f"{location}: invalid status or X post stored outside x-refs")
+                continue
+            if not all(_web_link(entry[key]) for key in ("url", "evidence", "preview") if key in entry):
+                problems.append(f"{location}: expected HTTPS source links")
+                continue
+            if entry["url"] in seen:
+                problems.append(f"{location}: duplicate UI source {entry['url']}")
+                continue
+            seen.add(entry["url"])
+            entries.append({**entry, "batch": path.stem})
+    return entries, problems
+
+
+def load_ui(root: Path, posts: Iterable[dict] | None = None) -> list[dict]:
+    """List linked screens, with X posts drawn from their existing index."""
+    entries, _ = _read_ui(root)
+    creator_posts = load_posts(root) if posts is None else posts
+    for post in creator_posts:
+        if not isinstance(post, dict) or post.get("category") != "ui":
+            continue
+        entries.append({
+            "id": post["id"],
+            "title": post["note"],
+            "url": post["url"],
+            "creator": f"@{post['handle']}",
+            "source": "x",
+            "status": post.get("ui_status", "showcase"),
+            "screens": post.get("screens", []),
+            "batch": post.get("batch", ""),
+            "date": post["date"],
+            "media": post["media"],
+            "preview": post.get("preview"),
+        })
+    return sorted(entries, key=lambda entry: entry["batch"], reverse=True)
+
+
+def search_ui(
+    entries: Iterable[dict],
+    query: str = "",
+    source: str = "",
+    status: str = "",
+    batch: str = "",
+    limit: int = 20,
+    offset: int = 0,
+) -> list[dict]:
+    found = []
+    for entry in entries:
+        if any(value and entry.get(key) != value for key, value in (
+            ("source", source), ("status", status), ("batch", batch),
+        )):
+            continue
+        text = " ".join(str(entry.get(key, "")) for key in ("title", "creator", "game", "note"))
+        if _matches(query, f"{text} {' '.join(entry['screens'])}"):
+            found.append(entry)
+    start = max(offset, 0)
+    return found[start : start + max(limit, 0)]
+
+
 def check_records(root: Path) -> list[str]:
     """Report records that are incomplete, duplicated or point somewhere unexpected."""
     problems = []
@@ -144,4 +247,5 @@ def check_records(root: Path) -> list[str]:
             if post["id"] in seen:
                 problems.append(f"{name}:{number}: duplicate post {post['id']}")
             seen.add(post["id"])
-    return problems
+    _, ui_problems = _read_ui(root)
+    return problems + ui_problems

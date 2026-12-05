@@ -20,7 +20,16 @@ from .media import MEDIA_DIR, QUALITIES, fetch_posts, local_media
 from .names import check_names
 from .pack import build_pack
 from .palette import extract_library
-from .records import check_records, load_games, load_posts, search_games, search_posts
+from .records import (
+    UI_STATUSES,
+    check_records,
+    load_games,
+    load_posts,
+    load_ui,
+    search_games,
+    search_posts,
+    search_ui,
+)
 from .render import render_preview
 from .sample import sample
 from .search import SearchIndex
@@ -129,7 +138,16 @@ def build_parser() -> argparse.ArgumentParser:
     posts.add_argument("--limit", type=int, default=20)
     posts.add_argument("--json", action="store_true", help="print records as JSON")
 
-    commands.add_parser("records", help="check every game and post record")
+    ui = commands.add_parser("ui", help="search linked UI screens, gameplay and concepts")
+    ui.add_argument("query", nargs="*", help="words in the title, screens, game or creator")
+    ui.add_argument("--source", default="", help="source name, e.g. x or devforum")
+    ui.add_argument("--status", default="", choices=UI_STATUSES)
+    ui.add_argument("--batch", default="", help="only a catalog update, e.g. 2026-12-05-02")
+    ui.add_argument("--limit", type=int, default=20)
+    ui.add_argument("--offset", type=int, default=0)
+    ui.add_argument("--json", action="store_true", help="print records as JSON")
+
+    commands.add_parser("records", help="check every game, post and UI screen record")
 
     fetch = commands.add_parser(
         "fetch", help="download the videos and images behind x-refs posts (uses the network)"
@@ -187,6 +205,24 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"{post['category']:<12} @{post['handle']}  {post['note']}\n  {post['url']}")
                 for path in local_media(root, post):
                     print(f"    {path}")
+        return 0 if found else 1
+
+    if args.command == "ui":
+        found = search_ui(
+            load_ui(root), " ".join(args.query), source=args.source,
+            status=args.status, batch=args.batch, limit=args.limit, offset=args.offset,
+        )
+        if args.json:
+            print(json.dumps(found, ensure_ascii=False, indent=2))
+        else:
+            for entry in found:
+                game = f" ({entry['game']})" if entry.get("game") else ""
+                print(f"{entry['title']}{game}  [{entry['status']} · {entry['source']}]  {entry['creator']}")
+                if entry.get("note"):
+                    print(f"  {entry['note']}")
+                if entry.get("access"):
+                    print(f"  {entry['access']}")
+                print(f"  {entry['url']}")
         return 0 if found else 1
 
     if args.command == "fetch":

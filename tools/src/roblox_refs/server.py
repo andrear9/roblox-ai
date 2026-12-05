@@ -14,9 +14,10 @@ from .catalog import COLLECTIONS, describe_collections, find_root, resolve_asset
 from .details import describe
 from .media import local_media
 from .palette import extract_library
-from .records import load_games, load_posts
+from .records import load_games, load_posts, load_ui
 from .records import search_games as find_games
 from .records import search_posts as find_posts
+from .records import search_ui as find_ui
 from .render import render_preview
 from .sample import sample
 from .search import SearchIndex
@@ -36,6 +37,9 @@ links. If the media was downloaded (roblox-refs fetch), each result lists its
 files and view_post shows the images and video poster frames. Do not claim to
 have watched a video you only saw a still from.
 
+For UI design, use search_ui to find linked published screens, concepts and
+creator showcases. Open the source media before drawing visual conclusions.
+
 Look before you design: search_references to find candidates, then
 view_references on the 2-6 most relevant ones. describe_reference answers size
 and dimensions without loading the image. Note layout, spacing, colour, outline
@@ -49,6 +53,7 @@ def create_server(root: Path) -> MCPServer:
     index = SearchIndex(assets)
     games = load_games(root)
     posts = load_posts(root)
+    ui_entries = load_ui(root, posts)
     server = MCPServer("roblox-refs", instructions=INSTRUCTIONS)
 
     @server.tool()
@@ -196,6 +201,30 @@ def create_server(root: Path) -> MCPServer:
         """
         found = find_posts(posts, query, category, handle, min(max(limit, 1), MAX_RESULTS))
         return [{**post, "files": local_media(root, post)} for post in found]
+
+    @server.tool()
+    def search_ui(
+        query: str = "",
+        source: str = "",
+        status: Literal["", "published", "concept", "showcase"] = "",
+        batch: str = "",
+        limit: int = 12,
+        offset: int = 0,
+    ) -> list[dict]:
+        """Find linked Roblox UI references across source collections.
+
+        Args:
+            query: Words in the screen labels, title, game, creator or design note.
+            source: Filter to a source, e.g. x, devforum or playsurge.
+            status: Filter to published screens, concepts or creator showcases.
+            batch: Only references added in a particular catalog update.
+            limit: Maximum results, up to 50.
+            offset: Number of results to skip before returning a page.
+        """
+        return find_ui(
+            ui_entries, query, source=source, status=status, batch=batch,
+            limit=min(max(limit, 1), MAX_RESULTS), offset=offset,
+        )
 
     @server.tool(structured_output=False)
     def view_post(post_id: str, max_size: int = 768) -> list:

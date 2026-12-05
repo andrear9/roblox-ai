@@ -62,6 +62,7 @@ def test_exposes_every_tool(media):
         "palette_reference",
         "search_games",
         "search_posts",
+        "search_ui",
         "view_post",
         "view_references",
     ]
@@ -97,6 +98,18 @@ def test_search_can_page(media):
     page_two = [item["path"] for item in second.structured_content["result"]]
     assert page_one and page_two
     assert set(page_one).isdisjoint(page_two)
+
+
+def test_search_ui_returns_source_links(media):
+    folder = media / "ui-styles/catalog"
+    folder.mkdir()
+    (folder / "2026-12-05-02.jsonl").write_text(json.dumps({
+        "title": "Double-page quest journal", "url": "https://example.com/journal",
+        "creator": "Studio", "source": "portfolio", "status": "concept",
+        "screens": ["quests"], "note": "The journal groups quests by region.",
+    }) + "\n", encoding="utf-8")
+    result = call(media, "search_ui", {"query": "quest", "batch": "2026-12-05-02", "status": "concept"})
+    assert [entry["url"] for entry in result.structured_content["result"]] == ["https://example.com/journal"]
 
 
 def test_search_clamps_the_limit(media):
